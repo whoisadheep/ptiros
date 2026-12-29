@@ -33,7 +33,7 @@ const expertiseData: ExpertiseItem[] = [
     icon: Languages,
     title: "English proficiency",
     description:
-      "TOEFL and IELTS like preparation for english proficiency , for abroad placements",
+      "TOEFL and IELTS preparation for English proficiency, for abroad placements",
   },
   {
     icon: Heart,
