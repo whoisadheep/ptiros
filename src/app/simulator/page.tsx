@@ -52,6 +52,7 @@ import { useUserProfile } from "@/context/UserProfileContext";
 import { useStudentAuth } from "@/context/StudentAuthContext";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import PtiroMascot from "@/components/PtiroMascot";
+import { SIMULATOR_CATEGORIES } from "@/data/simulatorCatalog";
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
@@ -1019,28 +1020,28 @@ function SimulatorContent() {
     : 0;
 
   return (
-    <div className="min-h-screen bg-[#FFFBF5] text-[#1A1A2E] selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#fdfbf7] text-stone-900 selection:bg-orange-500 selection:text-white">
       {/* ─── Top Brand Navigation Bar ──────────────── */}
-      <header className="sticky top-0 z-40 border-b border-orange-200/60 bg-white/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-8 py-3 sm:py-3.5">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               href="/"
-              className="flex items-center gap-1.5 rounded-xl px-2 sm:px-2.5 py-1.5 text-xs font-bold text-gray-600 transition-colors hover:bg-orange-50 hover:text-orange-600 shrink-0"
+              className="flex items-center gap-1.5 rounded-xl px-2 sm:px-2.5 py-1.5 text-xs font-bold text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 shrink-0"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
               <span className="hidden sm:inline">Back to Home</span>
               <span className="sm:hidden">Home</span>
             </Link>
 
-            <span className="hidden h-4 w-px bg-gray-200 sm:inline-block" />
+            <span className="hidden h-4 w-px bg-stone-200 sm:inline-block" />
 
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-display text-lg font-black tracking-tight text-gradient">
-                PTIROS
+              <span className="font-display text-lg font-black tracking-tight text-stone-950">
+                PTIRŌS
               </span>
-              <span className="hidden sm:inline-block rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-700 whitespace-nowrap">
-                Career Simulator
+              <span className="hidden sm:inline-block rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-800 whitespace-nowrap">
+                Full Simulator Hub
               </span>
             </div>
           </div>
@@ -1048,14 +1049,14 @@ function SimulatorContent() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/career-test"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 transition-colors hover:text-orange-600"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 transition-colors hover:text-orange-700"
             >
-              <Sparkles className="h-3.5 w-3.5 text-orange-500" />
+              <Sparkles className="h-3.5 w-3.5 text-orange-600" />
               <span>360° Diagnostic Test</span>
             </Link>
             <Link
               href="/career-test"
-              className="rounded-full bg-primary px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-primary/20 transition-all hover:bg-primary-dark whitespace-nowrap"
+              className="rounded-full bg-orange-600 px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-all hover:bg-orange-700 whitespace-nowrap"
             >
               <span className="hidden sm:inline">Full Assessment</span>
               <span className="sm:hidden">Diagnostic</span>
@@ -1066,43 +1067,41 @@ function SimulatorContent() {
 
       {/* ─── VIEW 1: CATALOG & EXPLORATION HUB ──────── */}
       {!activeTrack ? (
-        <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-16">
-          {/* Hero Banner */}
-          <section className="relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br from-[#1A1A2E] via-[#24243E] to-[#1A1A2E] p-6 sm:p-12 lg:p-16 text-white shadow-2xl">
+        <main className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-8 lg:py-14">
+          {/* Hero Banner — Signature Warm Charcoal */}
+          <section className="relative overflow-hidden rounded-3xl bg-stone-900 border border-stone-800 p-6 sm:p-12 lg:p-14 text-white shadow-sm">
+            <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-orange-500/20 blur-3xl" aria-hidden="true" />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-3xl">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-orange-400 backdrop-blur-md">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-300">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Virtual Internship & Career Simulator
+                  Full Simulator Hub • All 6 Labs
                 </span>
 
-                <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white">
-                  Test-Drive Careers{" "}
-                  <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-orange-400 bg-clip-text text-transparent">
-                    Before Choosing
-                  </span>{" "}
-                  Your Stream.
+                <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
+                  Explore &amp; Play{" "}
+                  <span className="text-orange-400">Real Career</span>{" "}
+                  Missions.
                 </h1>
 
-                <p className="mt-5 text-base sm:text-lg leading-relaxed text-gray-300">
-                  Step directly into the shoes of top professionals. Solve authentic workplace
-                  emergencies, contract disputes, product design bottlenecks, and clinical triage
-                  cases in 3-minute interactive simulations.
+                <p className="mt-4 text-sm sm:text-lg leading-relaxed text-stone-300">
+                  Search by role, exam, or stream, compare Day-in-the-Life schedules, and step
+                  into 3-minute interactive simulations covering real industry decisions across India.
                 </p>
 
                 {/* Three Value Badges */}
-                <div className="mt-8 flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-gray-300">
-                  <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
+                <div className="mt-7 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-semibold text-stone-200">
+                  <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5">
                     <ShieldCheck className="h-4 w-4 text-emerald-400" />
                     <span>100% Free for Students</span>
                   </div>
-                  <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
+                  <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5">
                     <GraduationCap className="h-4 w-4 text-orange-400" />
                     <span>NEP 2020 Aligned</span>
                   </div>
-                  <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
-                    <Award className="h-4 w-4 text-sky-400" />
+                  <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5">
+                    <Award className="h-4 w-4 text-amber-300" />
                     <span>Verified Simulation Badge</span>
                   </div>
                 </div>
@@ -1121,26 +1120,19 @@ function SimulatorContent() {
           </section>
 
           {/* Filter & Search Controls */}
-          <section className="mt-12">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              {/* Category Pills */}
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-2 sm:pb-0 -mx-1 px-1">
-                {[
-                  { id: "all", label: "All Career Tracks" },
-                  { id: "tech", label: "Technology & AI" },
-                  { id: "law", label: "Law & Policy" },
-                  { id: "design", label: "Design & UX" },
-                  { id: "health", label: "Healthcare" },
-                  { id: "business", label: "Finance & Wealth" },
-                  { id: "media", label: "Media & PR" },
-                ].map((cat) => (
+          <section className="mt-10">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              {/* Category Pills — Single-line scrollable on mobile */}
+              <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 -mx-1 px-1">
+                {SIMULATOR_CATEGORIES.map((cat) => (
                   <button
                     key={cat.id}
+                    type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`cursor-pointer rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all duration-200 ${
+                    className={`cursor-pointer whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${
                       selectedCategory === cat.id
-                        ? "bg-primary text-white shadow-md shadow-primary/25"
-                        : "bg-white text-gray-600 border border-orange-200/70 hover:border-orange-400 hover:text-orange-600"
+                        ? "bg-stone-900 text-white shadow-xs"
+                        : "bg-white text-stone-600 border border-stone-200 hover:border-orange-300 hover:text-stone-900"
                     }`}
                   >
                     {cat.label}
@@ -1149,84 +1141,87 @@ function SimulatorContent() {
               </div>
 
               {/* Search Bar */}
-              <div className="relative w-full sm:w-72">
-                <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <div className="relative w-full sm:w-72 shrink-0">
+                <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                 <input
                   type="text"
                   placeholder="Search role, exam, skill..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-full border border-orange-200/80 bg-white py-2 pl-10 pr-4 text-xs sm:text-sm font-medium text-gray-800 placeholder-gray-400 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full rounded-full border border-stone-200 bg-white py-2 pl-10 pr-4 text-xs sm:text-sm font-medium text-stone-800 placeholder-stone-400 shadow-2xs focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                 />
               </div>
             </div>
 
-            {/* Results count indicator */}
-            <p className="mt-4 text-xs font-semibold text-gray-500">
-              Showing {filteredTracks.length} realistic career simulation labs
-            </p>
+            {/* Results count & basis note */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+              <p className="font-semibold text-stone-700">
+                Showing {filteredTracks.length} of {CAREER_TRACKS.length} flagship career labs
+              </p>
+              <p className="text-[11px] text-stone-500">
+                Compensation ranges are indicative Indian market benchmarks.
+              </p>
+            </div>
           </section>
 
-          {/* Career Cards Grid */}
-          <section className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Career Cards Grid — Unified Stone & Orange Editorial Style */}
+          <section className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredTracks.map((track) => {
               const Icon = track.icon;
+              const labCode = `LAB ${String(CAREER_TRACKS.findIndex((t) => t.id === track.id) + 1).padStart(2, "0")}`;
               return (
                 <div
                   key={track.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-orange-200/70 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-950/5"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-md"
                 >
-                  {/* Top gradient highlight bar */}
-                  <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${track.bgGradient}`} />
+                  {/* Animated Top Accent Line on Hover */}
+                  <div className="absolute top-0 left-0 right-0 h-0.5 bg-orange-600 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
 
                   <div>
                     {/* Header Row: Icon + Compensation & Time */}
-                    <div className="flex items-start justify-between">
-                      <div
-                        className="flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-105"
-                        style={{ backgroundColor: `${track.color}15` }}
-                      >
-                        <Icon className="h-7 w-7" style={{ color: track.color }} strokeWidth={2.2} />
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-100 text-stone-800 border border-stone-200/70 transition-all duration-300 group-hover:bg-orange-50 group-hover:text-orange-700 group-hover:border-orange-200 group-hover:scale-105 shrink-0">
+                        <Icon className="h-5 w-5" strokeWidth={2} />
                       </div>
 
                       <div className="flex flex-col items-end gap-1">
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200">
+                        <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-bold text-stone-800 border border-stone-200/80 whitespace-nowrap">
                           {track.salaryRange}
                         </span>
-                        <span className="flex items-center gap-1 text-[11px] font-semibold text-gray-500">
-                          <Clock className="h-3 w-3" />
-                          {track.duration}
+                        <span className="flex items-center gap-1 text-[11px] font-semibold text-stone-500">
+                          <Clock className="h-3 w-3 text-stone-400" />
+                          {track.duration} • {track.difficulty}
                         </span>
                       </div>
                     </div>
 
                     {/* Title + Category Badge */}
                     <div className="mt-4">
-                      <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: track.color }}>
-                        {track.categoryLabel}
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-orange-700">
+                        {labCode} • {track.categoryLabel}
                       </span>
-                      <h3 className="mt-0.5 font-display text-xl font-bold text-gray-900 leading-snug">
+                      <h3 className="mt-0.5 font-display text-lg sm:text-xl font-bold text-stone-950 leading-snug group-hover:text-orange-700 transition-colors">
                         {track.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                      <p className="mt-1 text-xs leading-relaxed text-stone-500">
                         {track.tagline}
                       </p>
                     </div>
 
                     {/* Role & Workplace */}
-                    <div className="mt-4 rounded-2xl bg-orange-50/60 border border-orange-100 p-3.5 text-xs text-gray-700">
-                      <p className="font-bold text-gray-900">{track.companyRole}</p>
-                      <p className="text-[11px] text-gray-500 mt-0.5">{track.companyName}</p>
+                    <div className="mt-4 rounded-2xl bg-stone-50 border border-stone-200/70 p-3.5 text-xs text-stone-700">
+                      <p className="font-bold text-stone-900">{track.companyRole}</p>
+                      <p className="text-[11px] text-stone-500 mt-0.5">{track.companyName}</p>
                     </div>
 
                     {/* Day in the Life preview */}
                     <div className="mt-4 space-y-1.5">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                        Day in the Life Snapshot:
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                        Day in the Life Snapshot
                       </p>
                       {track.dayInTheLife.slice(0, 2).map((item, i) => (
-                        <div key={i} className="flex items-start gap-2 text-[11px] text-gray-600">
-                          <span className="shrink-0 font-bold text-gray-400">{item.time}</span>
+                        <div key={i} className="flex items-start gap-2 text-[11px] text-stone-600">
+                          <span className="shrink-0 font-mono font-bold text-stone-400">{item.time}</span>
                           <span className="truncate">{item.task}</span>
                         </div>
                       ))}
@@ -1237,13 +1232,13 @@ function SimulatorContent() {
                       {track.keyExams.slice(0, 2).map((exam) => (
                         <span
                           key={exam}
-                          className="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-600"
+                          className="rounded-md bg-stone-100 px-2 py-0.5 text-[10px] font-semibold text-stone-700"
                         >
                           {exam}
                         </span>
                       ))}
                       {track.keyExams.length > 2 && (
-                        <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-500">
+                        <span className="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-500">
                           +{track.keyExams.length - 2} more
                         </span>
                       )}
@@ -1251,16 +1246,14 @@ function SimulatorContent() {
                   </div>
 
                   {/* Launch CTA */}
-                  <div className="mt-6 pt-4 border-t border-gray-100">
+                  <div className="mt-6 pt-4 border-t border-stone-100">
                     <button
+                      type="button"
                       onClick={() => handleLaunchTrack(track)}
-                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl py-3 font-display text-sm font-bold text-white shadow-md transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
-                      style={{
-                        background: `linear-gradient(135deg, ${track.color}, ${track.color}dd)`,
-                      }}
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-stone-900 hover:bg-orange-600 py-3 font-display text-sm font-bold text-white shadow-xs transition-colors duration-200 active:scale-[0.98]"
                     >
                       <span>Launch Simulation Lab</span>
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                     </button>
                   </div>
                 </div>
@@ -1269,26 +1262,27 @@ function SimulatorContent() {
           </section>
 
           {/* Bottom Diagnostic Banner */}
-          <section className="mt-16 rounded-3xl bg-gradient-to-r from-orange-500 to-amber-500 p-8 sm:p-10 text-white shadow-xl">
-            <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <section className="relative overflow-hidden mt-14 rounded-3xl bg-stone-900 border border-stone-800 p-8 sm:p-10 text-white shadow-sm">
+            <div className="pointer-events-none absolute -right-12 -top-12 size-64 rounded-full bg-orange-500/20 blur-3xl" aria-hidden="true" />
+            <div className="relative z-10 flex flex-col items-center justify-between gap-6 md:flex-row">
               <div>
-                <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm">
+                <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-300">
                   PTIROS 360° Diagnostic
                 </span>
-                <h3 className="mt-2 font-display text-2xl sm:text-3xl font-black text-white">
-                  Want to Know Your Scientific Cognitive Profile?
+                <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold text-white">
+                  Not sure which track fits you best?
                 </h3>
-                <p className="mt-1 text-sm text-white/90 max-w-xl">
-                  Simulations test day-to-day interest, but our 360° diagnostic maps brain hemisphere dominance,
-                  aptitude, and academic personality.
+                <p className="mt-1.5 text-sm text-stone-300 max-w-xl leading-relaxed">
+                  Simulations let you test-drive specific jobs, while our 5-minute Career Diagnostic
+                  ranks all tracks against your natural strengths and suggests the best Class 11–12 stream.
                 </p>
               </div>
 
               <Link
                 href="/career-test"
-                className="shrink-0 rounded-full bg-white px-8 py-3.5 font-display text-sm font-black uppercase tracking-wider text-orange-600 shadow-xl transition-all hover:bg-orange-50 active:scale-95"
+                className="shrink-0 rounded-full bg-orange-600 hover:bg-orange-700 px-8 py-3.5 font-display text-sm font-bold text-white shadow-sm transition-all active:scale-95"
               >
-                Take Career Test Now
+                Take Career Diagnostic →
               </Link>
             </div>
           </section>
